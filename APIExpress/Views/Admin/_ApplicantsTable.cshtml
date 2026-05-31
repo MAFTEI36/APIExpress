@@ -1,0 +1,43 @@
+﻿@model List<APIExpress.Models.ApplicantsFullAdminVM>
+
+<table class="table is-striped is-hoverable is-fullwidth is-small">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Experience</th>
+            <th>Company</th>
+            <th>Files</th>
+            <th>Created</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.ApplicantID</td>
+                <td>@a.FirstName @a.LastName</td>
+                <td>@a.Phone</td>
+                <td>@a.City</td>
+                <td>@a.State</td>
+                <td>@a.YearsExperience yrs</td>
+                <td>@a.CompanyName</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(a.DriversLicensePath))
+                    {
+                        <a href="@a.DriversLicensePath" target="_blank">License</a>
+                    }
+                    |
+                    @if (!string.IsNullOrEmpty(a.MedicalCardPath))
+                    {
+                        <a href="@a.MedicalCardPath" target="_blank">Medical</a>
+                    }
+                </td>
+                <td>@a.CreatedAt.ToString("dd.MM.yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

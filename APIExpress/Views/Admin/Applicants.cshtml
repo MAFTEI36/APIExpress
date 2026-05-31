@@ -1,0 +1,173 @@
+﻿@model List<APIExpress.Models.ApplicantsFullAdminVM>
+@{
+    Layout = "_AdminLayout";
+}
+
+<section class="section is-title-bar">
+    <h1 class="title">Applicants – Full Details</h1>
+</section>
+
+<div class="box mb-4">
+    <div class="columns">
+        <div class="column is-6">
+            <input id="searchInput"
+                   class="input"
+                   type="text"
+                   placeholder="Search by Name or State">
+        </div>
+
+        <div class="column is-3">
+            <select id="expFilter" class="select is-fullwidth">
+                <option value="">All experience</option>
+                <option value="0">0 years</option>
+                <option value="1">1 year</option>
+                <option value="2">2 years</option>
+                <option value="3">3 years</option>
+                <option value="4">4 years</option>
+                <option value="5plus">5+ years</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="card has-table">
+    <div class="card-content" style="overflow-x:auto">
+        <table class="table is-striped is-hoverable is-fullwidth is-small">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>DOB</th>
+                    <th>Phone</th>
+                    <th>Experience</th>
+                    <th>Weeks Away</th>
+                    <th>Corporation</th>
+                    <th>Address</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>ZIP</th>
+                    <th>Company</th>
+                    <th>Work Phone</th>
+                    <th>Position</th>
+                    <th>Reason</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Reference</th>
+                    <th>Files</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr data-name="@($"{a.FirstName} {a.LastName}")"
+                        data-state="@a.State"
+                        data-exp="@a.YearsExperience">
+
+                        <td>@a.ApplicantID</td>
+                        <td>@a.FirstName @a.LastName</td>
+                        <td>@a.DateOfBirth.ToString("dd.MM.yyyy")</td>
+                        <td>@a.Phone</td>
+                        <td>@a.YearsExperience yrs</td>
+                        <td>@a.WeeksAway</td>
+                        <td>@(a.HasCorporation ? "YES" : "NO")</td>
+
+                        <td>
+                            @a.AddressLine1
+                            @if (!string.IsNullOrEmpty(a.AddressLine2))
+                            {
+                                <br />
+                                @a.AddressLine2
+                            }
+                        </td>
+
+                        <td>@a.City</td>
+                        <td>@a.State</td>
+                        <td>@a.ZipCode</td>
+                        <td>@a.CompanyName</td>
+                        <td>@a.WorkPhone</td>
+                        <td>@a.Position</td>
+                        <td>@a.ReasonForLeaving</td>
+                        <td>@a.StartDate?.ToString("dd.MM.yyyy")</td>
+                        <td>@a.EndDate?.ToString("dd.MM.yyyy")</td>
+                        <td>@a.RefFirstName @a.RefLastName</td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(a.DriversLicensePath))
+                            {
+                                <a href="@a.DriversLicensePath" target="_blank">License</a>
+                            }
+                            <br />
+                            @if (!string.IsNullOrEmpty(a.MedicalCardPath))
+                            {
+                                <a href="@a.MedicalCardPath" target="_blank">Medical</a>
+                            }
+                        </td>
+
+                        <td>@a.CreatedAt.ToString("dd.MM.yyyy")</td>
+
+                        <!-- 🔴 DELETE -->
+                        <td>
+                            <form asp-controller="Admin"
+                                  asp-action="DeleteApplicant"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to DELETE this applicant?');">
+                                <input type="hidden" name="id" value="@a.ApplicantID" />
+                                <button class="button is-danger is-small">
+                                    🗑 Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput = document.getElementById("searchInput");
+            const expFilter = document.getElementById("expFilter");
+            const rows = document.querySelectorAll("table tbody tr");
+
+            function applyFilters() {
+
+                const searchValue = searchInput.value.toLowerCase().trim();
+                const expValue = expFilter.value;
+
+                rows.forEach(row => {
+
+                    const name = row.dataset.name.toLowerCase();
+                    const state = row.dataset.state.toLowerCase();
+                    const exp = parseInt(row.dataset.exp);
+
+                    let show = true;
+
+                    if (searchValue) {
+                        if (!name.includes(searchValue) && !state.includes(searchValue)) {
+                            show = false;
+                        }
+                    }
+
+                    if (expValue) {
+                        if (expValue === "5plus") {
+                            if (exp < 5) show = false;
+                        } else {
+                            if (exp !== parseInt(expValue)) show = false;
+                        }
+                    }
+
+                    row.style.display = show ? "" : "none";
+                });
+            }
+
+            searchInput.addEventListener("input", applyFilters);
+            expFilter.addEventListener("change", applyFilters);
+        });
+    </script>
+}

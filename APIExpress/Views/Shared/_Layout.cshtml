@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - API Express</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css?family=Oswald:400,700|Dancing+Script:400,700|Muli:300,400" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="~/images/favicon-32x32.png" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/jquery-ui.css" />
+    <link rel="stylesheet" href="~/css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="~/css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="~/css/jquery.fancybox.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" href="~/css/aos.css" />
+    <link rel="stylesheet" href="~/css/jquery.mb.YTPlayer.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+
+<body class="@ViewData["BodyClass"]">
+
+    
+
+
+    <!-- CONTACT MODAL SIMPLE -->
+    <div id="contactSimple" class="contact-simple">
+        <div class="contact-simple-box">
+            <span id="contactSimpleClose" class="contact-simple-close">&times;</span>
+
+            <h3>GET IN TOUCH</h3>
+
+            <p>
+                <strong>📍 Address</strong><br>
+                16436 Cherry Creek Ct, Joliet, IL 60433
+            </p>
+
+            <p>
+                <strong>📞 Phone</strong><br>
+                +1 630 465 1917
+            </p>
+
+            <p>
+                <strong>✉️ Email</strong><br>
+                driveforapi@gmail.com
+            </p>
+        </div>
+    </div>
+
+
+
+        <!-- NAVBAR -->
+        <div class="sticky-wrapper">
+        <div class="site-navbar py-2 js-sticky-header site-navbar-target pl-0">
+            <div class="container">
+                    <div class="d-flex align-items-center justify-content-between">
+
+                        <div class="site-logo">
+                            <a asp-controller="Home" asp-action="Index">
+                                <img src="~/images/logo.png" alt="API Express Logo">
+                            </a>
+                        </div>
+
+                        <nav class="site-navigation text-right">
+                        <ul class="site-menu main-menu pl-0 mb-0">
+                            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                                <li>
+                                    <a asp-controller="Home" asp-action="Index" asp-fragment="about">About Us</a>
+                                </li>
+                                <li>
+                                    <a asp-controller="Home" asp-action="Index" asp-fragment="services">Services</a>
+                                </li>
+                                <li>
+                                    <a asp-controller="Home" asp-action="Index" asp-fragment="work">Work With Us</a>
+                                </li>
+                                <li>
+
+                                <a href="#" id="openContactSimple">Get in Touch</a>
+
+                                </li>
+
+                            </ul>
+                        </nav>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        @RenderBody()
+
+        <!-- FOOTER -->
+        <div class="footer footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-left">
+                        © 2026 API Express Inc. All rights reserved.
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="home">Home</a> |
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="about">About Us</a> |
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="work">Work with us</a>|
+
+                        <a asp-controller="Home" asp-action="Privacy">Privacy policy</a>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LOADER -->
+    <div id="loader" class="fullscreen">
+        <svg class="circular" width="48" height="48">
+            <circle class="path-bg" cx="24" cy="24" r="22" />
+            <circle class="path" cx="24" cy="24" r="22" />
+        </svg>
+    </div>
+        
+    <!-- JS -->
+    <script src="~/js/jquery-3.3.1.min.js"></script>
+    <script src="~/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/owl.carousel.min.js"></script>
+    <script src="~/js/jquery.stellar.min.js"></script>
+    <script src="~/js/jquery.countdown.min.js"></script>
+    <script src="~/js/jquery.easing.1.3.js"></script>
+    <script src="~/js/aos.js"></script>
+    <script src="~/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            var openBtn = document.getElementById('openContactSimple');
+            var modal = document.getElementById('contactSimple');
+            var closeBtn = document.getElementById('contactSimpleClose');
+
+            if (!openBtn || !modal || !closeBtn) {
+                console.log('CONTACT MODAL ELEMENT MISSING');
+                return;
+            }
+
+            openBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                modal.classList.add('show');
+            });
+
+            closeBtn.addEventListener('click', function () {
+                modal.classList.remove('show');
+            });
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+
+        });
+    </script>
+
+    <script>
+        window.addEventListener("scroll", function () {
+            const sticky = document.querySelector(".sticky-wrapper");
+            const home = document.querySelector("#home");
+
+            if (!sticky || !home) return;
+
+            const triggerPoint = home.offsetTop + home.offsetHeight;
+
+            if (window.scrollY >= triggerPoint - 80) {
+                sticky.classList.add("slidedown");
+            } else {
+                sticky.classList.remove("slidedown");
+            }
+        });
+    </script>
+
+
+  
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="has-aside-left has-aside-mobile-transition has-navbar-fixed-top has-aside-expanded">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Admin Dashboard</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="~/images/favicon-32x32.png" />
+
+    <link rel="stylesheet" href="~/css/main.min.css">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+</head>
+
+<body class="@ViewData["BodyClass"]">
+    <div id="app">
+
+        <!-- SIDEBAR -->
+        <aside class="aside is-placed-left is-expanded">
+            <div class="aside-tools">
+                <div class="aside-tools-label">
+                    <span><b>API</b> Express</span>
+                </div>
+            </div>
+
+            <div class="menu is-menu-main">
+                <p class="menu-label">General</p>
+                <ul class="menu-list">
+                    <li>
+                        <a asp-controller="Admin" asp-action="Dashboard" class="has-icon">
+                            <span class="icon">
+                                <i class="mdi mdi-desktop-mac"></i>
+                            </span>
+                            <span class="menu-item-label">Dashboard</span>
+                        </a>
+                    </li>
+
+                    <!-- 🔐 RESET PASSWORD -->
+                    <li>
+                        <a asp-controller="AdminLogin"
+                           asp-action="ResetPassword"
+                           class="has-icon">
+                            <span class="icon">
+                                <i class="mdi mdi-lock-reset"></i>
+                            </span>
+                            <span class="menu-item-label">Reset Password</span>
+                        </a>
+                    </li>
+                </ul>
+
+
+                <p class="menu-label">Information</p>
+                <ul class="menu-list">
+                    <li>
+                        <a asp-controller="Admin" asp-action="Applicants" class="has-icon">
+                            <span class="icon"><i class="mdi mdi-table"></i></span>
+                            <span class="menu-item-label">Applicants</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- PAGE CONTENT -->
+        <section class="section is-main-section">
+            @RenderBody()
+        </section>
+
+    </div>
+
+    <script src="~/js/main.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js"></script>
+    @RenderSection("Scripts", false)
+
+</body>
+</html>

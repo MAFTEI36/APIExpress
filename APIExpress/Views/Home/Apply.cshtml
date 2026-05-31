@@ -1,0 +1,178 @@
+﻿@{
+    ViewData["Title"] = "Apply";
+}
+
+<div class="site-section" id="apply">
+    <div class="container">
+
+        <form asp-controller="Home"
+              asp-action="Apply"
+              method="post"
+              enctype="multipart/form-data"
+              class="row">
+
+            <!-- NAME -->
+            <div class="col-md-12">
+                <h5 class="form-title">NAME</h5>
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="FirstName" class="form-control" placeholder="First" required>
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="LastName" class="form-control" placeholder="Last" required>
+            </div>
+
+            <!-- DATE OF BIRTH -->
+            <div class="col-md-12">
+                <h5 class="form-title">DATE OF BIRTH</h5>
+            </div>
+
+            <div class="form-group col-md-12">
+                <input type="date" name="DateOfBirth" class="form-control" required>
+            </div>
+
+            <!-- PHONE -->
+            <div class="col-md-12">
+                <h5 class="form-title">PHONE</h5>
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="Phone" class="form-control" required>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="col-md-12">
+                <h5 class="form-title">ADDRESS</h5>
+            </div>
+
+            <div class="form-group col-md-12">
+                <input type="text" name="Address1" class="form-control" placeholder="Address Line 1" required>
+            </div>
+
+            <div class="form-group col-md-12">
+                <input type="text" name="Address2" class="form-control" placeholder="Address Line 2">
+            </div>
+
+            <div class="form-group col-md-4">
+                <input type="text" name="City" class="form-control" placeholder="City" required>
+            </div>
+
+            <div class="form-group col-md-4">
+                <select name="State" class="form-control state-select" required>
+                    <option value="" disabled selected hidden>State</option>
+                    <option>Alabama</option><option>Alaska</option><option>Arizona</option>
+                    <option>Arkansas</option><option>California</option><option>Colorado</option>
+                    <option>Connecticut</option><option>Delaware</option><option>Florida</option>
+                    <option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                    <option>Illinois</option><option>Indiana</option><option>Iowa</option>
+                    <option>Kansas</option><option>Kentucky</option><option>Louisiana</option>
+                    <option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+                    <option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                    <option>Missouri</option><option>Montana</option><option>Nebraska</option>
+                    <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option>
+                    <option>New Mexico</option><option>New York</option><option>North Carolina</option>
+                    <option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                    <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+                    <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option>
+                    <option>Texas</option><option>Utah</option><option>Vermont</option>
+                    <option>Virginia</option><option>Washington</option><option>West Virginia</option>
+                    <option>Wisconsin</option><option>Wyoming</option>
+                </select>
+            </div>
+
+            <div class="form-group col-md-4">
+                <input type="text" name="ZipCode" class="form-control" placeholder="Zip Code" required>
+            </div>
+
+            <!-- FILES -->
+            <div class="col-md-6">
+                <h5 class="form-title">Driver's License</h5>
+                <input type="file" name="DriversLicense" class="form-control-file" required>
+            </div>
+
+            <div class="col-md-6">
+                <h5 class="form-title">Medical Card</h5>
+                <input type="file" name="MedicalCard" class="form-control-file" required>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="form-group col-md-6 mt-3">
+                <label>How many years of experience do you have as FLATBED driver?</label>
+                <input type="number" name="ExperienceYears" class="form-control" required>
+            </div>
+
+            <div class="form-group col-md-6 mt-3">
+                <label>How many weeks are you comfortable being away from home?</label>
+                <select name="WeeksAway" class="form-control">
+                    <option>1 week</option>
+                    <option>2 weeks</option>
+                    <option selected>3 weeks or more</option>
+                </select>
+            </div>
+
+            <!-- CORPORATION (🔥 FIX CRITIC) -->
+            <div class="col-md-12 mt-3">
+                <label>Do you have a work history?</label><br />
+                <label>
+                    <input type="radio" name="HasCorporation" value="Yes" required> Yes
+                </label>
+                <label class="ml-3">
+                    <input type="radio" name="HasCorporation" value="No" required> No
+                </label>
+            </div>
+
+            <!-- WORK HISTORY (OPTIONAL) -->
+            <div class="col-md-12 mt-4">
+                <h4>Work History (Optional)</h4>
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="CompanyName" class="form-control" placeholder="Company Name">
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="CompanyPhone" class="form-control" placeholder="Phone">
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="Position" class="form-control" placeholder="Position">
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="ReasonForLeaving" class="form-control" placeholder="Reason Of Leaving">
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="date" name="StartDate" class="form-control">
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="date" name="EndDate" class="form-control">
+            </div>
+
+            <!-- REFERENCES (OPTIONAL) -->
+            <div class="col-md-12 mt-4">
+                <h4>References (Optional)</h4>
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="ReferenceFirstName" class="form-control" placeholder="First Name">
+            </div>
+
+            <div class="form-group col-md-6">
+                <input type="text" name="ReferenceLastName" class="form-control" placeholder="Last Name">
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="form-group col-md-12 mt-4 d-flex justify-content-between">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary px-5 py-3">HOME</a>
+                <button type="submit" class="btn btn-danger px-5 py-3">SUBMIT</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+

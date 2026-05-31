@@ -1,0 +1,69 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<section class="section is-title-bar">
+    <h1 class="title">Dashboard</h1>
+</section>
+
+<div class="tile is-ancestor">
+    <div class="tile is-parent">
+        <div class="card tile is-child">
+            <div class="card-content">
+                <h3 class="subtitle">Total Forms</h3>
+                <h1 class="title has-text-primary">
+                    @ViewBag.TotalForms
+                </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-5">
+    <header class="card-header">
+        <p class="card-header-title">
+            Applicants by Experience
+        </p>
+    </header>
+    <div class="card-content">
+        <canvas id="big-line-chart" height="120"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.ExpLabels));
+        const values = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.ExpData));
+
+        const ctx = document.getElementById("big-line-chart").getContext("2d");
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels.map(x => x + " yrs"),
+                datasets: [{
+                    label: "Applicants",
+                    data: values,
+                    backgroundColor: "#00D1B2"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+}
